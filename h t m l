@@ -1,0 +1,1080 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OET 背单词（消化系统 Chapter 1）</title>
+  <style>
+    :root{
+      --bg:#0b0f17; --card:#111827; --muted:#94a3b8; --text:#e5e7eb;
+      --border:#243244; --btn:#1f2937; --good:#22c55e; --bad:#ef4444; --warn:#f59e0b;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; color:var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "PingFang SC","Noto Sans CJK SC","Microsoft YaHei", Arial, sans-serif;
+      background: radial-gradient(1200px 700px at 10% 10%, #111827 0%, var(--bg) 60%);
+    }
+    header{
+      position:sticky; top:0; z-index:5;
+      backdrop-filter: blur(10px);
+      background: rgba(11,15,23,.72);
+      border-bottom:1px solid var(--border);
+      padding:12px 16px;
+    }
+    .row{display:flex; gap:12px; flex-wrap:wrap; align-items:center; justify-content:space-between}
+    .brand{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+    .pill{
+      padding:4px 10px; border:1px solid var(--border);
+      border-radius:999px; color:var(--muted); font-size:12px;
+      background: rgba(17,24,39,.6);
+    }
+    .wrap{max-width:1100px; margin:16px auto; padding:0 14px 30px}
+    .grid{display:grid; grid-template-columns: 1.2fr .8fr; gap:14px}
+    @media (max-width: 900px){ .grid{grid-template-columns:1fr} }
+    .card{
+      background: rgba(17,24,39,.86);
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,.25);
+    }
+    .bigCard{padding:20px; min-height:360px; display:flex; flex-direction:column; justify-content:space-between}
+    .tabs{display:flex; gap:8px; flex-wrap:wrap}
+    button, .tab{
+      border:1px solid var(--border);
+      background: var(--btn);
+      color: var(--text);
+      padding:10px 12px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:700;
+    }
+    .tab{user-select:none}
+    .tab.active{outline:2px solid rgba(148,163,184,.25)}
+    button:hover,.tab:hover{filter:brightness(1.08)}
+    .btnGood{background: rgba(34,197,94,.14); border-color: rgba(34,197,94,.35)}
+    .btnBad{background: rgba(239,68,68,.14); border-color: rgba(239,68,68,.35)}
+    .btnWarn{background: rgba(245,158,11,.14); border-color: rgba(245,158,11,.35)}
+    .btnGhost{background: transparent}
+    input, textarea, select{
+      width:100%;
+      border:1px solid var(--border);
+      background: rgba(2,6,23,.35);
+      color:var(--text);
+      border-radius:12px;
+      padding:10px 12px;
+      outline:none;
+    }
+    textarea{min-height:110px; resize:vertical}
+    .word{font-size:40px; font-weight:850; line-height:1.1; word-break:break-word}
+    .muted{color:var(--muted)}
+    .meaning{
+      margin-top:14px; padding-top:12px;
+      border-top:1px dashed rgba(148,163,184,.25);
+      font-size:16px; line-height:1.6; white-space:pre-wrap;
+    }
+    .small{font-size:12px; color:var(--muted)}
+    .controls{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+    .kpi{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:10px}
+    .kpi > div{border:1px solid var(--border); border-radius:14px; padding:10px; background: rgba(2,6,23,.25)}
+    .kpi .n{font-size:20px; font-weight:850}
+    .kpi .l{font-size:12px; color:var(--muted)}
+    .list{
+      max-height:260px; overflow:auto; border:1px solid var(--border);
+      border-radius:12px; padding:8px; background: rgba(2,6,23,.25);
+    }
+    .item{
+      display:flex; justify-content:space-between; gap:10px;
+      padding:8px 10px; border-radius:10px; border:1px solid transparent;
+    }
+    .item:hover{border-color: rgba(148,163,184,.25); background: rgba(17,24,39,.4)}
+    .tag{
+      font-size:12px; padding:2px 8px; border-radius:999px;
+      border:1px solid var(--border); color:var(--muted);
+      background: rgba(17,24,39,.5); white-space:nowrap;
+    }
+    .bar{height:8px; border-radius:999px; background: rgba(148,163,184,.15); overflow:hidden; border:1px solid rgba(148,163,184,.18)}
+    .bar > div{height:100%; background: rgba(148,163,184,.45)}
+    .toast{
+      position:fixed; bottom:16px; left:50%; transform:translateX(-50%);
+      background: rgba(2,6,23,.92);
+      border:1px solid var(--border);
+      padding:10px 12px; border-radius:12px;
+      opacity:0; pointer-events:none; transition:opacity .2s ease; z-index:10; max-width: 92vw;
+    }
+    .toast.show{opacity:1}
+    .kbd{font-size:12px; border:1px solid rgba(148,163,184,.35); background: rgba(2,6,23,.35); padding:2px 8px; border-radius:8px; color:var(--muted)}
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;}
+    .ok{color:#bbf7d0} .no{color:#fecaca}
+  </style>
+</head>
+<body>
+<header>
+  <div class="row">
+    <div class="brand">
+      <div style="font-weight:900;">📘 OET 背单词 · 消化系统 Chapter 1</div>
+      <span class="pill" id="todayPill"></span>
+      <span class="pill">生词库 · 复习 · 默写</span>
+      <span class="pill">快捷键：<span class="kbd">空格</span>翻面 <span class="kbd">1</span>不认识 <span class="kbd">2</span>认识 <span class="kbd">D</span>默写提交</span>
+    </div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btnGhost" id="btnExport">导出</button>
+      <button class="btnGhost" id="btnImport">导入</button>
+      <button class="btnGhost" id="btnReset" title="清空所有数据">清空</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="grid">
+    <!-- Left -->
+    <div class="card bigCard">
+      <div>
+        <div class="tabs" style="justify-content:space-between;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <div class="tab active" data-tab="study">学习</div>
+            <div class="tab" data-tab="review">复习</div>
+            <div class="tab" data-tab="dict">默写</div>
+            <div class="tab" data-tab="book">生词库</div>
+          </div>
+          <div class="muted" id="modeText">—</div>
+        </div>
+
+        <div style="margin-top:14px;">
+          <div class="word" id="wordText">Loading...</div>
+          <div class="muted" id="phoneticText"></div>
+
+          <div class="meaning" id="meaningBox" style="display:none;"></div>
+
+          <!-- dictation input -->
+          <div id="dictBox" style="display:none; margin-top:14px;">
+            <div class="muted">请输入英文（默写）：</div>
+            <input id="dictInput" class="mono" placeholder="type the English term..." />
+            <div class="small" style="margin-top:8px;">
+              提示：按 <span class="kbd">D</span> 或点击“提交默写”
+            </div>
+            <div id="dictResult" style="margin-top:10px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="controls" id="controlsStudy">
+          <button id="btnFlip" class="btnWarn">翻面/显示释义（空格）</button>
+          <button id="btnSpeak">🔊 发音</button>
+          <button id="btnBad" class="btnBad">不认识 (1) → 生词库</button>
+          <button id="btnGood" class="btnGood">认识 (2)</button>
+          <button id="btnSkip">跳过</button>
+        </div>
+
+        <div class="controls" id="controlsDict" style="display:none;">
+          <button id="btnRevealDict" class="btnWarn">显示答案</button>
+          <button id="btnSubmitDict" class="btnGood">提交默写 (D)</button>
+          <button id="btnWrongDict" class="btnBad">记为错题 → 生词库</button>
+          <button id="btnNextDict">下一个</button>
+        </div>
+
+        <div style="margin-top:14px;">
+          <div class="small" id="progressText">—</div>
+          <div class="bar" style="margin-top:8px;"><div id="barFill" style="width:0%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right -->
+    <div class="card">
+      <div style="display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap;">
+        <div style="font-weight:900;">词库与设置</div>
+        <select id="reviewMode" style="max-width:240px;">
+          <option value="due">复习：到期优先（推荐）</option>
+          <option value="new">学习：只学新词（未见过）</option>
+          <option value="hard">复习：只练生词库</option>
+          <option value="all">随机：全量</option>
+        </select>
+      </div>
+
+      <div class="kpi">
+        <div><div class="n" id="kpiTotal">0</div><div class="l">总词数</div></div>
+        <div><div class="n" id="kpiDue">0</div><div class="l">到期待复习</div></div>
+        <div><div class="n" id="kpiNew">0</div><div class="l">新词未学</div></div>
+        <div><div class="n" id="kpiHard">0</div><div class="l">生词库数量</div></div>
+      </div>
+
+      <div style="margin-top:12px;">
+        <input id="searchInput" placeholder="搜索英文/中文/分类…" />
+      </div>
+
+      <div style="margin-top:10px;" class="list" id="listBox"></div>
+
+      <div style="margin-top:12px;">
+        <div class="small">自定义导入（可选）：每行一条，用 TAB 分隔：</div>
+        <div class="small mono">english<TAB>中文释义<TAB>音标(可选)<TAB>分类(可选)</div>
+        <textarea id="importArea" placeholder="例如：
+stool	motion / 大便	/stuːl/	Bowel
+GERD	胃食管反流病	/Gɜːd/	Stomach"></textarea>
+        <div class="controls" style="margin-top:10px;">
+          <button id="btnImportText" class="btnGood">从文本导入/合并</button>
+          <button id="btnToggleShuffle" class="btnGhost">切换：乱序</button>
+          <button id="btnToggleAutoFlip" class="btnGhost">切换：答题后自动翻回</button>
+        </div>
+        <div class="small" style="margin-top:8px;">
+          数据只保存在你浏览器本地。换电脑：先“导出”，再“导入”。
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  // ======= Built-in word list (from your PDF Chapter 1 Digestive) =======
+  // Fields: t=term, m=meaning(中文), p=phonetic(可空), c=category
+  const BUILTIN = [
+    // 1. 吞咽困难
+    {t:"swallowing", m:"吞咽", p:"", c:"Swallowing"},
+    {t:"difficulty swallowing", m:"吞咽困难", p:"", c:"Swallowing"},
+    {t:"dysphagia", m:"吞咽困难（术语）", p:"", c:"Swallowing"},
+    {t:"choking", m:"窒息", p:"", c:"Swallowing"},
+    {t:"sensation", m:"感觉", p:"", c:"Swallowing"},
+    {t:"choking sensation", m:"窒息感", p:"", c:"Swallowing"},
+    {t:"sticking", m:"粘连", p:"", c:"Swallowing"},
+    {t:"feeling of food sticking", m:"食物粘连感", p:"", c:"Swallowing"},
+    {t:"painful swallowing", m:"吞咽疼痛", p:"", c:"Swallowing"},
+    {t:"endoscopy", m:"内镜检查", p:"", c:"Swallowing"},
+    {t:"upper endoscopy", m:"上消化道内镜检查", p:"", c:"Swallowing"},
+    {t:"biopsy", m:"活检", p:"", c:"Swallowing"},
+    {t:"pathology", m:"病理学", p:"", c:"Swallowing"},
+    {t:"pathologist", m:"病理学家", p:"", c:"Swallowing"},
+    {t:"monitoring", m:"监测", p:"", c:"Swallowing"},
+    {t:"pH monitoring", m:"pH 值监测", p:"", c:"Swallowing"},
+    {t:"oropharyngeal", m:"口咽的", p:"", c:"Swallowing"},
+
+    // 相关（食管）
+    {t:"oesophageal", m:"食管的", p:"", c:"Oesophagus"},
+    {t:"cancer", m:"癌", p:"", c:"Oesophagus"},
+    {t:"oesophageal cancer", m:"食管癌", p:"", c:"Oesophagus"},
+    {t:"oesophagitis", m:"食管炎", p:"", c:"Oesophagus"},
+    {t:"stricture", m:"狭窄", p:"", c:"Oesophagus"},
+    {t:"oesophageal stricture", m:"食管狭窄", p:"", c:"Oesophagus"},
+    {t:"achalasia", m:"贲门失弛缓症", p:"", c:"Oesophagus"},
+    {t:"oral", m:"口腔的", p:"", c:"Treatment"},
+    {t:"surgeon", m:"外科医生", p:"", c:"Treatment"},
+    {t:"an oral surgeon", m:"口腔外科医生", p:"", c:"Treatment"},
+    {t:"speech", m:"言语", p:"", c:"Treatment"},
+    {t:"therapy", m:"治疗", p:"", c:"Treatment"},
+    {t:"speech therapy", m:"言语治疗", p:"", c:"Treatment"},
+    {t:"dilation", m:"扩张", p:"", c:"Treatment"},
+    {t:"oesophageal dilation", m:"食管扩张", p:"", c:"Treatment"},
+
+    // 2. 胃痛 / 反流
+    {t:"heartburn", m:"烧心（胃灼热）", p:"", c:"Stomach"},
+    {t:"stomachache", m:"胃痛", p:"", c:"Stomach"},
+    {t:"acid", m:"酸", p:"", c:"Stomach"},
+    {t:"reflux", m:"反流", p:"", c:"Stomach"},
+    {t:"acid reflux", m:"胃酸反流", p:"", c:"Stomach"},
+    {t:"vomiting", m:"呕吐", p:"", c:"Stomach"},
+    {t:"puke", m:"呕吐（puking）", p:"", c:"Stomach"},
+    {t:"throw up", m:"呕吐（throwing up）", p:"", c:"Stomach"},
+    {t:"nausea", m:"恶心", p:"", c:"Stomach"},
+    {t:"nauseous", m:"感到恶心的", p:"", c:"Stomach"},
+    {t:"indigestion", m:"消化不良", p:"", c:"Stomach"},
+    {t:"feel full fast", m:"早饱感", p:"", c:"Stomach"},
+    {t:"satiety", m:"饱腹感", p:"", c:"Stomach"},
+    {t:"early satiety", m:"早饱感", p:"", c:"Stomach"},
+    {t:"fullness after eating", m:"餐后饱腹感", p:"", c:"Stomach"},
+    {t:"belching", m:"打嗝", p:"", c:"Stomach"},
+    {t:"burping", m:"打嗝", p:"", c:"Stomach"},
+    {t:"hiccups", m:"打嗝", p:"", c:"Stomach"},
+    {t:"epigastrium", m:"上腹部", p:"", c:"Stomach"},
+    {t:"epigastric", m:"上腹部的", p:"", c:"Stomach"},
+    {t:"breath test", m:"呼气试验", p:"", c:"Stomach"},
+    {t:"Helicobacter pylori", m:"幽门螺杆菌", p:"", c:"Stomach"},
+    {t:"H. pylori", m:"幽门螺杆菌", p:"", c:"Stomach"},
+    {t:"regurgitation", m:"反流", p:"", c:"Stomach"},
+    {t:"gastritis", m:"胃炎", p:"", c:"Stomach"},
+    {t:"gastro-oesophageal", m:"胃食管的", p:"", c:"Stomach"},
+    {t:"GERD (gastro-oesophageal reflux disease)", m:"胃食管反流病", p:"", c:"Stomach"},
+    {t:"peptic", m:"消化性的", p:"", c:"Stomach"},
+    {t:"ulcer", m:"溃疡", p:"", c:"Stomach"},
+    {t:"peptic ulcer", m:"消化性溃疡", p:"", c:"Stomach"},
+    {t:"gastric", m:"胃的", p:"", c:"Stomach"},
+    {t:"gastric ulcer", m:"胃溃疡", p:"", c:"Stomach"},
+    {t:"duodenal", m:"十二指肠的", p:"", c:"Stomach"},
+    {t:"duodenal ulcer", m:"十二指肠溃疡", p:"", c:"Stomach"},
+    {t:"stomach cancer", m:"胃癌", p:"", c:"Stomach"},
+    {t:"pyloric", m:"幽门的", p:"", c:"Stomach"},
+    {t:"stenosis", m:"狭窄", p:"", c:"Stomach"},
+    {t:"pyloric stenosis", m:"幽门狭窄", p:"", c:"Stomach"},
+    {t:"antacids", m:"抗酸药", p:"", c:"Treatment"},
+    {t:"cimetidine", m:"西咪替丁", p:"", c:"Treatment"},
+    {t:"ranitidine", m:"雷尼替丁", p:"", c:"Treatment"},
+    {t:"famotidine", m:"法莫替丁", p:"", c:"Treatment"},
+    {t:"proton", m:"质子", p:"", c:"Treatment"},
+    {t:"pump", m:"泵", p:"", c:"Treatment"},
+    {t:"inhibitors", m:"抑制剂", p:"", c:"Treatment"},
+    {t:"proton pump inhibitors (PPIs)", m:"质子泵抑制剂", p:"", c:"Treatment"},
+    {t:"omeprazole", m:"奥美拉唑", p:"", c:"Treatment"},
+    {t:"antiemetics", m:"止吐药", p:"", c:"Treatment"},
+    {t:"gastrectomy", m:"胃切除术", p:"", c:"Treatment"},
+
+    // 3. 腹痛
+    {t:"abdominal", m:"腹部的", p:"", c:"Abdomen"},
+    {t:"abdominal pain", m:"腹痛", p:"", c:"Abdomen"},
+    {t:"tummy", m:"腹部", p:"", c:"Abdomen"},
+    {t:"tummy pain", m:"腹痛", p:"", c:"Abdomen"},
+    {t:"belly", m:"肚子", p:"", c:"Abdomen"},
+    {t:"belly hurt", m:"肚子痛", p:"", c:"Abdomen"},
+    {t:"cramp(s)", m:"绞痛（肌肉）/ 痉挛", p:"", c:"Abdomen"},
+    {t:"abdominal cramping", m:"腹部绞痛", p:"", c:"Abdomen"},
+    {t:"bloating", m:"腹胀", p:"", c:"Abdomen"},
+    {t:"bloated", m:"腹胀的", p:"", c:"Abdomen"},
+    {t:"gassy", m:"胀气的（肠胃气胀）", p:"", c:"Abdomen"},
+    {t:"distension", m:"膨胀", p:"", c:"Abdomen"},
+    {t:"abdominal distension", m:"腹部膨胀", p:"", c:"Abdomen"},
+    {t:"bulging", m:"凸出的 / 膨出的", p:"", c:"Abdomen"},
+    {t:"upset", m:"不舒服", p:"", c:"Abdomen"},
+    {t:"upset stomach", m:"胃不舒服", p:"", c:"Abdomen"},
+    {t:"digestive", m:"消化的", p:"", c:"Abdomen"},
+    {t:"gurgling", m:"咕噜声", p:"", c:"Tests"},
+    {t:"gurgling sound", m:"咕噜声", p:"", c:"Tests"},
+    {t:"barium", m:"钡", p:"", c:"Tests"},
+    {t:"barium swallow", m:"钡餐", p:"", c:"Tests"},
+    {t:"ultrasound", m:"超声", p:"", c:"Tests"},
+    {t:"abdominal ultrasound", m:"腹部超声", p:"", c:"Tests"},
+    {t:"abdominal X-ray", m:"腹部 X 光", p:"", c:"Tests"},
+    {t:"capsule endoscopy", m:"胶囊内窥镜检查", p:"", c:"Tests"},
+    {t:"diverticulum", m:"憩室", p:"", c:"Diagnosis"},
+    {t:"Zenker's diverticulum", m:"Zenker 咽食管憩室", p:"", c:"Diagnosis"},
+    {t:"diverticulitis", m:"憩室炎", p:"", c:"Diagnosis"},
+    {t:"diverticulosis", m:"憩室病", p:"", c:"Diagnosis"},
+    {t:"polyp", m:"息肉", p:"", c:"Diagnosis"},
+    {t:"appendicitis", m:"阑尾炎", p:"", c:"Diagnosis"},
+    {t:"obstruction", m:"梗阻", p:"", c:"Diagnosis"},
+    {t:"small bowel obstruction", m:"小肠梗阻", p:"", c:"Diagnosis"},
+    {t:"large bowel obstruction", m:"大肠梗阻", p:"", c:"Diagnosis"},
+    {t:"ileus", m:"肠梗阻", p:"", c:"Diagnosis"},
+    {t:"soft foods", m:"软食", p:"", c:"Treatment"},
+    {t:"pureed foods", m:"糊状食物", p:"", c:"Treatment"},
+    {t:"nutritional", m:"营养的", p:"", c:"Treatment"},
+    {t:"nutritional support", m:"营养支持", p:"", c:"Treatment"},
+    {t:"supplement(s)", m:"补充剂；营养品", p:"", c:"Treatment"},
+    {t:"multivitamin", m:"复合维生素", p:"", c:"Treatment"},
+    {t:"mineral", m:"矿物质", p:"", c:"Treatment"},
+    {t:"supplementation", m:"补充", p:"", c:"Treatment"},
+    {t:"mineral supplementation", m:"矿物质补充", p:"", c:"Treatment"},
+    {t:"gastroenterologist", m:"胃肠病学家", p:"", c:"Treatment"},
+    {t:"bypass surgery", m:"旁路手术", p:"", c:"Treatment"},
+    {t:"resection", m:"切除", p:"", c:"Treatment"},
+    {t:"bowel resection", m:"肠切除术", p:"", c:"Treatment"},
+
+    // 4. 大便改变
+    {t:"bowel movements", m:"排便", p:"", c:"Bowel"},
+    {t:"constipation", m:"便秘", p:"", c:"Bowel"},
+    {t:"constipate", m:"（使）便秘", p:"", c:"Bowel"},
+    {t:"constipated", m:"便秘的", p:"", c:"Bowel"},
+    {t:"stool", m:"大便", p:"", c:"Bowel"},
+    {t:"difficulty passing stool", m:"排便困难", p:"", c:"Bowel"},
+    {t:"hard stool", m:"硬便", p:"", c:"Bowel"},
+    {t:"poo", m:"大便（口语）", p:"", c:"Bowel"},
+    {t:"hard poo", m:"硬便", p:"", c:"Bowel"},
+    {t:"diarrhoea", m:"腹泻", p:"", c:"Bowel"},
+    {t:"watery", m:"水样的", p:"", c:"Bowel"},
+    {t:"watery stool", m:"水样便", p:"", c:"Bowel"},
+    {t:"watery poo", m:"稀便", p:"", c:"Bowel"},
+    {t:"runny tummy", m:"拉肚子", p:"", c:"Bowel"},
+    {t:"mucus", m:"黏液", p:"", c:"Bowel"},
+    {t:"mucus in stool", m:"黏液便", p:"", c:"Bowel"},
+    {t:"flatulence", m:"排气", p:"", c:"Bowel"},
+    {t:"bloody", m:"血的", p:"", c:"Bowel"},
+    {t:"bloody stools", m:"血便", p:"", c:"Bowel"},
+    {t:"melena", m:"黑便", p:"", c:"Bowel"},
+    {t:"foul", m:"恶臭的", p:"", c:"Bowel"},
+    {t:"foul-smelling", m:"恶臭的", p:"", c:"Bowel"},
+    {t:"dehydration", m:"脱水", p:"", c:"Bowel"},
+    {t:"dehydrated", m:"脱水的", p:"", c:"Bowel"},
+    {t:"tenderness", m:"压痛", p:"", c:"Tests"},
+    {t:"abdominal tenderness", m:"腹部压痛", p:"", c:"Tests"},
+    {t:"colonoscopy", m:"结肠镜检查", p:"", c:"Tests"},
+    {t:"culture", m:"培养", p:"", c:"Tests"},
+    {t:"stool culture", m:"大便培养", p:"", c:"Tests"},
+    {t:"occult", m:"隐匿的", p:"", c:"Tests"},
+    {t:"occult blood test", m:"隐血试验", p:"", c:"Tests"},
+    {t:"immune", m:"免疫", p:"", c:"Diagnosis"},
+    {t:"immune system", m:"免疫系统", p:"", c:"Diagnosis"},
+    {t:"inflammatory", m:"炎症性的", p:"", c:"Diagnosis"},
+    {t:"inflammatory bowel disease", m:"炎症性肠病", p:"", c:"Diagnosis"},
+    {t:"Crohn's disease", m:"克罗恩病", p:"", c:"Diagnosis"},
+    {t:"ulcerative", m:"溃疡性的", p:"", c:"Diagnosis"},
+    {t:"colitis", m:"结肠炎", p:"", c:"Diagnosis"},
+    {t:"ulcerative colitis", m:"溃疡性结肠炎", p:"", c:"Diagnosis"},
+    {t:"coeliac", m:"腹腔的", p:"", c:"Diagnosis"},
+    {t:"coeliac disease", m:"乳糜泻", p:"", c:"Diagnosis"},
+    {t:"gluten", m:"麸质", p:"", c:"Diagnosis"},
+    {t:"sensitivity", m:"敏感", p:"", c:"Diagnosis"},
+    {t:"gluten sensitivity", m:"麸质敏感", p:"", c:"Diagnosis"},
+
+    // 其它（肠胃）
+    {t:"lactose", m:"乳糖", p:"", c:"Diagnosis"},
+    {t:"intolerance", m:"不耐受", p:"", c:"Diagnosis"},
+    {t:"lactose intolerance", m:"乳糖不耐受", p:"", c:"Diagnosis"},
+    {t:"irritable", m:"易刺激的", p:"", c:"Diagnosis"},
+    {t:"syndrome", m:"综合征", p:"", c:"Diagnosis"},
+    {t:"irritable bowel syndrome (IBS)", m:"肠易激综合征", p:"", c:"Diagnosis"},
+    {t:"gastroenteritis", m:"肠胃炎", p:"", c:"Diagnosis"},
+    {t:"colon cancer", m:"结肠癌", p:"", c:"Diagnosis"},
+    {t:"malabsorption", m:"吸收不良", p:"", c:"Diagnosis"},
+    {t:"fistula", m:"瘘管", p:"", c:"Diagnosis"},
+    {t:"diet", m:"饮食", p:"", c:"Treatment"},
+    {t:"gluten-free diet", m:"无麸质饮食", p:"", c:"Treatment"},
+    {t:"anti-inflammatories", m:"抗炎药", p:"", c:"Treatment"},
+    {t:"immunosuppressants", m:"免疫抑制剂", p:"", c:"Treatment"},
+    {t:"biologics", m:"生物制剂", p:"", c:"Treatment"},
+    {t:"fluid replacement", m:"补液疗法", p:"", c:"Treatment"},
+    {t:"electrolyte(s)", m:"电解质", p:"", c:"Treatment"},
+    {t:"sodium", m:"钠", p:"", c:"Treatment"},
+    {t:"chloride", m:"氯化物", p:"", c:"Treatment"},
+    {t:"laxatives", m:"泻药", p:"", c:"Treatment"},
+    {t:"fibre supplementation", m:"膳食纤维补充", p:"", c:"Treatment"},
+    {t:"enzyme(s)", m:"酶", p:"", c:"Treatment"},
+    {t:"digestive enzymes", m:"消化酶", p:"", c:"Treatment"},
+    {t:"colostomy", m:"结肠造口术", p:"", c:"Treatment"},
+
+    // 5. 肝胆胰
+    {t:"jaundice", m:"黄疸", p:"", c:"Hepatobiliary"},
+    {t:"yellowish", m:"发黄的；淡黄色的", p:"", c:"Hepatobiliary"},
+    {t:"pale", m:"苍白的", p:"", c:"Hepatobiliary"},
+    {t:"pale stool", m:"苍白便", p:"", c:"Hepatobiliary"},
+    {t:"clay-coloured stools", m:"黏土色大便", p:"", c:"Hepatobiliary"},
+    {t:"appetite", m:"食欲", p:"", c:"Hepatobiliary"},
+    {t:"lose appetite", m:"食欲不振", p:"", c:"Hepatobiliary"},
+    {t:"weight loss", m:"体重减轻", p:"", c:"Hepatobiliary"},
+    {t:"weight gain", m:"体重增加", p:"", c:"Hepatobiliary"},
+    {t:"haematemesis", m:"呕血", p:"", c:"Hepatobiliary"},
+    {t:"vomiting up blood", m:"吐血；呕血", p:"", c:"Hepatobiliary"},
+    {t:"function", m:"功能", p:"", c:"Tests"},
+    {t:"liver function test (LFT)", m:"肝功能检查", p:"", c:"Tests"},
+    {t:"liver enzymes", m:"肝酶", p:"", c:"Tests"},
+    {t:"bilirubin", m:"胆红素", p:"", c:"Tests"},
+    {t:"ERCP", m:"内镜下逆行胰胆管造影", p:"", c:"Tests"},
+    {t:"biliary", m:"胆道的", p:"", c:"Hepatobiliary"},
+    {t:"biliary duct", m:"胆管", p:"", c:"Hepatobiliary"},
+    {t:"biliary tree", m:"胆道系统", p:"", c:"Hepatobiliary"},
+    {t:"pancreatic", m:"胰腺的", p:"", c:"Pancreas"},
+    {t:"pancreatic enzyme test", m:"胰酶检测", p:"", c:"Tests"},
+    {t:"lipase", m:"脂肪酶", p:"", c:"Tests"},
+    {t:"amylase", m:"淀粉酶", p:"", c:"Tests"},
+    {t:"albumin", m:"血清白蛋白", p:"", c:"Tests"},
+    {t:"CT with contrast", m:"增强 CT 检查", p:"", c:"Tests"},
+    {t:"gallstones", m:"胆结石", p:"", c:"Diagnosis"},
+    {t:"cholecystitis", m:"胆囊炎", p:"", c:"Diagnosis"},
+    {t:"pancreatitis", m:"胰腺炎", p:"", c:"Diagnosis"},
+    {t:"pancreatic cancer", m:"胰腺癌", p:"", c:"Diagnosis"},
+    {t:"recurrent", m:"复发性的；反复发作的", p:"", c:"Diagnosis"},
+    {t:"fatty liver disease", m:"脂肪性肝病", p:"", c:"Diagnosis"},
+    {t:"hepatitis", m:"肝炎", p:"", c:"Diagnosis"},
+    {t:"cirrhosis", m:"硬化", p:"", c:"Diagnosis"},
+    {t:"liver cirrhosis", m:"肝硬化", p:"", c:"Diagnosis"},
+    {t:"biliary cirrhosis", m:"胆汁性肝硬化", p:"", c:"Diagnosis"},
+    {t:"oesophageal varices", m:"食管静脉曲张", p:"", c:"Diagnosis"},
+    {t:"ascites", m:"腹水", p:"", c:"Diagnosis"},
+    {t:"open surgery", m:"开腹手术", p:"", c:"Treatment"},
+    {t:"laparoscopic", m:"腹腔镜的", p:"", c:"Treatment"},
+    {t:"laparoscopic surgery", m:"腹腔镜手术", p:"", c:"Treatment"},
+    {t:"liver transplantation", m:"肝脏移植", p:"", c:"Treatment"},
+
+    // 6. 消化系统解剖
+    {t:"gastrointestinal", m:"胃肠的", p:"", c:"Anatomy"},
+    {t:"gastrointestinal tract", m:"消化道", p:"", c:"Anatomy"},
+    {t:"oesophagus", m:"食管", p:"", c:"Anatomy"},
+    {t:"stomach", m:"胃", p:"", c:"Anatomy"},
+    {t:"pylorus", m:"幽门", p:"", c:"Anatomy"},
+    {t:"duodenum", m:"十二指肠", p:"", c:"Anatomy"},
+    {t:"jejunum", m:"空肠", p:"", c:"Anatomy"},
+    {t:"ileum", m:"回肠", p:"", c:"Anatomy"},
+    {t:"intestine", m:"肠（术语）", p:"", c:"Anatomy"},
+    {t:"small intestine", m:"小肠", p:"", c:"Anatomy"},
+    {t:"small bowel", m:"小肠", p:"", c:"Anatomy"},
+    {t:"large bowel", m:"大肠", p:"", c:"Anatomy"},
+    {t:"colon", m:"结肠", p:"", c:"Anatomy"},
+    {t:"appendix", m:"阑尾", p:"", c:"Anatomy"},
+    {t:"caecum", m:"盲肠", p:"", c:"Anatomy"},
+    {t:"rectum", m:"直肠", p:"", c:"Anatomy"},
+    {t:"anal", m:"肛门的", p:"", c:"Anatomy"},
+    {t:"anus", m:"肛门", p:"", c:"Anatomy"},
+    {t:"liver", m:"肝脏", p:"", c:"Anatomy"},
+    {t:"pancreas", m:"胰腺", p:"", c:"Anatomy"},
+    {t:"gallbladder", m:"胆囊", p:"", c:"Anatomy"},
+    {t:"bile", m:"胆汁", p:"", c:"Anatomy"},
+  ];
+
+  // ======= Storage =======
+  const LS = "oet_vocab_digestive_v1";
+  const today = () => new Date().toISOString().slice(0,10);
+  const now = () => Date.now();
+  const uid = () => Math.random().toString(16).slice(2) + Date.now().toString(16);
+
+  // SRS intervals by box (in days)
+  // box 0 = unseen/new
+  const intervals = {0:0, 1:0.04, 2:0.25, 3:1.5, 4:4, 5:10}; // ~1h, ~6h, ~1.5d, 4d, 10d
+
+  const defaultState = {
+    words: BUILTIN.map(x => ({id: uid(), ...x})),
+    progress: {}, // id -> {box,due,seen,correct,wrong,last}
+    hard: {},     // id -> true (生词库)
+    wrongDict: {},// id -> count (默写错题次数)
+    settings: {tab:"study", reviewMode:"due", shuffle:true, autoFlipBack:true},
+    stats: {day: today(), doneStudy:0, doneDict:0}
+  };
+
+  function load(){
+    try{
+      const raw = localStorage.getItem(LS);
+      if(!raw) return structuredClone(defaultState);
+      const s = JSON.parse(raw);
+
+      s.words ??= structuredClone(defaultState.words);
+      s.progress ??= {};
+      s.hard ??= {};
+      s.wrongDict ??= {};
+      s.settings ??= structuredClone(defaultState.settings);
+      s.stats ??= structuredClone(defaultState.stats);
+
+      if(s.stats.day !== today()){
+        s.stats.day = today();
+        s.stats.doneStudy = 0;
+        s.stats.doneDict = 0;
+      }
+      // ensure ids
+      for(const w of s.words){
+        if(!w.id) w.id = uid();
+      }
+      return s;
+    }catch(e){
+      console.warn(e);
+      return structuredClone(defaultState);
+    }
+  }
+
+  let state = load();
+  function save(){ localStorage.setItem(LS, JSON.stringify(state)); }
+
+  function prog(id){
+    if(!state.progress[id]) state.progress[id] = {box:0, due:0, seen:0, correct:0, wrong:0, last:0};
+    return state.progress[id];
+  }
+
+  function isDue(w){
+    const p = prog(w.id);
+    if(p.box === 0) return true;
+    return (p.due || 0) <= now();
+  }
+
+  function scheduleNext(box){
+    const d = intervals[box] ?? 1;
+    return now() + d*24*60*60*1000;
+  }
+
+  // ======= UI refs =======
+  const $ = (sel) => document.querySelector(sel);
+  const tabs = Array.from(document.querySelectorAll(".tab"));
+  const wordText = $("#wordText");
+  const phoneticText = $("#phoneticText");
+  const meaningBox = $("#meaningBox");
+  const dictBox = $("#dictBox");
+  const dictInput = $("#dictInput");
+  const dictResult = $("#dictResult");
+  const modeText = $("#modeText");
+
+  const controlsStudy = $("#controlsStudy");
+  const controlsDict = $("#controlsDict");
+
+  const progressText = $("#progressText");
+  const barFill = $("#barFill");
+
+  const kpiTotal = $("#kpiTotal");
+  const kpiDue = $("#kpiDue");
+  const kpiNew = $("#kpiNew");
+  const kpiHard = $("#kpiHard");
+
+  const listBox = $("#listBox");
+  const searchInput = $("#searchInput");
+  const reviewModeSel = $("#reviewMode");
+
+  const importArea = $("#importArea");
+  const toast = $("#toast");
+
+  $("#todayPill").textContent = "今天：" + today();
+
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    setTimeout(()=>toast.classList.remove("show"), 1400);
+  }
+
+  // ======= Queues =======
+  let queue = [];
+  let current = null;
+  let revealed = false;
+
+  function buildPool(){
+    const mode = state.settings.reviewMode;
+    let pool = state.words.slice();
+
+    if(mode === "due"){
+      pool = pool.filter(w => isDue(w));
+      if(pool.length === 0){
+        pool = state.words.slice();
+        showToast("没有到期复习：已临时改为全量随机");
+      }
+    } else if(mode === "new"){
+      pool = pool.filter(w => prog(w.id).box === 0);
+      if(pool.length === 0){
+        pool = state.words.slice();
+        showToast("没有新词：已临时改为全量随机");
+      }
+    } else if(mode === "hard"){
+      pool = pool.filter(w => !!state.hard[w.id]);
+      if(pool.length === 0){
+        pool = state.words.slice();
+        showToast("生词库为空：已临时改为全量随机");
+      }
+    } // all => no filter
+
+    if(state.settings.shuffle){
+      for(let i=pool.length-1;i>0;i--){
+        const j = Math.floor(Math.random()*(i+1));
+        [pool[i],pool[j]]=[pool[j],pool[i]];
+      }
+    } else {
+      pool.sort((a,b)=>{
+        const ad = isDue(a)?0:1, bd=isDue(b)?0:1;
+        if(ad!==bd) return ad-bd;
+        return (prog(a.id).box||0)-(prog(b.id).box||0);
+      });
+    }
+    return pool;
+  }
+
+  function nextCard(){
+    if(queue.length === 0) queue = buildPool();
+    current = queue.shift() || state.words[0] || null;
+    revealed = false;
+    render();
+  }
+
+  // ======= KPIs & list =======
+  function computeKPIs(){
+    const total = state.words.length;
+    let due=0, nw=0, hard=0;
+    for(const w of state.words){
+      const p = prog(w.id);
+      if(p.box === 0) nw++;
+      if(isDue(w)) due++;
+      if(state.hard[w.id]) hard++;
+    }
+    kpiTotal.textContent = total;
+    kpiDue.textContent = due;
+    kpiNew.textContent = nw;
+    kpiHard.textContent = hard;
+  }
+
+  function buildList(){
+    const q = searchInput.value.trim().toLowerCase();
+    const items = state.words
+      .map(w => ({w, p: prog(w.id), hard: !!state.hard[w.id]}))
+      .filter(({w})=>{
+        if(!q) return true;
+        return (w.t+" "+(w.m||"")+" "+(w.c||"")).toLowerCase().includes(q);
+      })
+      .sort((a,b)=>{
+        // hard first, due first
+        const ah = a.hard?0:1, bh=b.hard?0:1;
+        if(ah!==bh) return ah-bh;
+        const ad = isDue(a.w)?0:1, bd=isDue(b.w)?0:1;
+        if(ad!==bd) return ad-bd;
+        return (a.p.box||0)-(b.p.box||0);
+      });
+
+    listBox.innerHTML = "";
+    for(const it of items.slice(0, 240)){
+      const row = document.createElement("div");
+      row.className = "item";
+      row.innerHTML = `
+        <div style="min-width:0;">
+          <div style="font-weight:850; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(it.w.t)}</div>
+          <div class="small" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(it.w.m || "")}</div>
+          <div class="small">${esc(it.w.c || "")}</div>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <span class="tag">${it.hard ? "生词" : "—"}</span>
+          <span class="tag">盒${it.p.box||0}</span>
+          <span class="tag">${isDue(it.w) ? "到期" : "未到期"}</span>
+        </div>
+      `;
+      row.addEventListener("click", ()=>{
+        current = it.w;
+        revealed = true; // 点列表默认显示释义
+        state.settings.tab = "study";
+        save();
+        setTabUI();
+        render();
+      });
+      listBox.appendChild(row);
+    }
+  }
+
+  function esc(s){
+    return (s ?? "").replace(/[&<>"']/g, c => ({
+      "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    }[c]));
+  }
+
+  // ======= Tabs =======
+  function setTab(tab){
+    state.settings.tab = tab;
+    save();
+    setTabUI();
+    render();
+  }
+
+  function setTabUI(){
+    for(const t of tabs){
+      t.classList.toggle("active", t.dataset.tab === state.settings.tab);
+    }
+    const tab = state.settings.tab;
+    controlsStudy.style.display = (tab === "dict") ? "none" : "flex";
+    controlsDict.style.display = (tab === "dict") ? "flex" : "none";
+    dictBox.style.display = (tab === "dict") ? "block" : "none";
+  }
+
+  tabs.forEach(t => t.addEventListener("click", ()=> setTab(t.dataset.tab)));
+
+  // ======= Render =======
+  function render(){
+    computeKPIs();
+    buildList();
+
+    reviewModeSel.value = state.settings.reviewMode;
+
+    if(!current){
+      wordText.textContent = "词库为空";
+      phoneticText.textContent = "";
+      meaningBox.style.display = "none";
+      dictBox.style.display = "none";
+      progressText.textContent = "—";
+      barFill.style.width = "0%";
+      return;
+    }
+
+    const p = prog(current.id);
+    const tab = state.settings.tab;
+
+    // Mode text
+    const mm = state.settings.reviewMode;
+    const mmText = {due:"到期复习", new:"只学新词", hard:"只练生词库", all:"全量随机"}[mm] || "—";
+    modeText.textContent = `模式：${mmText} · 今日学习:${state.stats.doneStudy} · 今日默写:${state.stats.doneDict}`;
+
+    wordText.textContent = current.t;
+    phoneticText.textContent = (current.p ? `音标：${current.p}` : `分类：${current.c || "-"}`);
+
+    // Study/Review/Book: show meaning based on revealed
+    if(tab !== "dict"){
+      meaningBox.style.display = revealed ? "block" : "none";
+      meaningBox.textContent = current.m || "（暂无释义）";
+    } else {
+      // Dictation mode: show Chinese first, hide English checking result until submit
+      meaningBox.style.display = "block";
+      meaningBox.textContent = current.m || "（暂无释义）";
+      dictInput.value = "";
+      dictResult.innerHTML = "";
+      dictInput.focus();
+    }
+
+    const total = Math.max(1, queue.length + 1);
+    const done = (total - (queue.length + 1));
+    const pct = Math.round((done / total) * 100);
+    barFill.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+
+    const hardFlag = state.hard[current.id] ? "生词库✅" : "生词库—";
+    progressText.textContent = `盒${p.box||0} · 见过${p.seen||0} · 对${p.correct||0}/错${p.wrong||0} · ${hardFlag} · 队列剩余${queue.length}`;
+  }
+
+  // ======= Actions =======
+  function flip(){
+    if(!current) return;
+    const tab = state.settings.tab;
+    if(tab === "dict") return; // dict doesn't use flip
+    revealed = !revealed;
+    render();
+  }
+
+  function speak(){
+    if(!current) return;
+    const u = new SpeechSynthesisUtterance(current.t);
+    u.lang = "en-US";
+    u.rate = 0.95;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+  }
+
+  function markHard(id, on){
+    if(on) state.hard[id] = true;
+    else delete state.hard[id];
+  }
+
+  function answerStudy(good){
+    if(!current) return;
+    const p = prog(current.id);
+    p.seen = (p.seen||0) + 1;
+    p.last = now();
+
+    if(good){
+      p.correct = (p.correct||0) + 1;
+      // promote box
+      if(p.box === 0) p.box = 1;
+      else p.box = Math.min(5, (p.box||1) + 1);
+      p.due = scheduleNext(p.box);
+      // if it was in hard, keep it (你也可以自己手动移除：生词库页里再点“不认识/认识”来调整)
+      state.stats.doneStudy += 1;
+      showToast("👍 认识：提升盒子 & 安排下次复习");
+    } else {
+      p.wrong = (p.wrong||0) + 1;
+      p.box = 1; // back to frequent review
+      p.due = scheduleNext(p.box);
+      markHard(current.id, true); // add to hard
+      state.stats.doneStudy += 1;
+      showToast("🧱 不认识：加入生词库（盒1）");
+    }
+
+    save();
+    if(state.settings.autoFlipBack) revealed = false;
+    nextCard();
+  }
+
+  function submitDict(){
+    if(!current) return;
+    const user = (dictInput.value || "").trim().toLowerCase();
+    const ans = (current.t || "").trim().toLowerCase();
+
+    const ok = user === ans;
+    if(ok){
+      dictResult.innerHTML = `<div class="ok">✅ 正确！</div><div class="small">答案：<span class="mono">${esc(current.t)}</span></div>`;
+      // reward in SRS
+      const p = prog(current.id);
+      p.seen = (p.seen||0) + 1;
+      p.correct = (p.correct||0) + 1;
+      if(p.box === 0) p.box = 1;
+      else p.box = Math.min(5, (p.box||1) + 1);
+      p.due = scheduleNext(p.box);
+      p.last = now();
+      state.stats.doneDict += 1;
+      save();
+      showToast("默写正确：已提升盒子");
+    } else {
+      dictResult.innerHTML = `<div class="no">❌ 错了</div>
+        <div class="small">你写：<span class="mono">${esc(user || "(空)")}</span></div>
+        <div class="small">正确：<span class="mono">${esc(current.t)}</span></div>`;
+      state.wrongDict[current.id] = (state.wrongDict[current.id]||0) + 1;
+      // punish + add to hard
+      const p = prog(current.id);
+      p.seen = (p.seen||0) + 1;
+      p.wrong = (p.wrong||0) + 1;
+      p.box = 1;
+      p.due = scheduleNext(p.box);
+      p.last = now();
+      markHard(current.id, true);
+      state.stats.doneDict += 1;
+      save();
+      showToast("默写错误：已加入生词库");
+    }
+
+    render(); // keep current
+  }
+
+  function revealDict(){
+    if(!current) return;
+    dictResult.innerHTML = `<div class="small">答案：<span class="mono">${esc(current.t)}</span></div>`;
+  }
+
+  function wrongDictToHard(){
+    if(!current) return;
+    markHard(current.id, true);
+    save();
+    showToast("已加入生词库");
+    render();
+  }
+
+  function nextDict(){
+    nextCard();
+  }
+
+  // ======= Buttons =======
+  $("#btnFlip").addEventListener("click", flip);
+  $("#btnSpeak").addEventListener("click", speak);
+  $("#btnBad").addEventListener("click", ()=> answerStudy(false));
+  $("#btnGood").addEventListener("click", ()=> answerStudy(true));
+  $("#btnSkip").addEventListener("click", ()=> { showToast("已跳过"); nextCard(); });
+
+  $("#btnRevealDict").addEventListener("click", revealDict);
+  $("#btnSubmitDict").addEventListener("click", submitDict);
+  $("#btnWrongDict").addEventListener("click", wrongDictToHard);
+  $("#btnNextDict").addEventListener("click", nextDict);
+
+  $("#btnToggleShuffle").addEventListener("click", ()=>{
+    state.settings.shuffle = !state.settings.shuffle;
+    save();
+    queue = [];
+    showToast("乱序：" + (state.settings.shuffle ? "开" : "关"));
+    nextCard();
+  });
+
+  $("#btnToggleAutoFlip").addEventListener("click", ()=>{
+    state.settings.autoFlipBack = !state.settings.autoFlipBack;
+    save();
+    showToast("答题后自动翻回：" + (state.settings.autoFlipBack ? "开" : "关"));
+  });
+
+  reviewModeSel.addEventListener("change", ()=>{
+    state.settings.reviewMode = reviewModeSel.value;
+    save();
+    queue = [];
+    showToast("已切换模式");
+    nextCard();
+  });
+
+  searchInput.addEventListener("input", buildList);
+
+  // Import from text (tab separated)
+  function parseImportText(text){
+    const lines = text.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+    const items = [];
+    for(const line of lines){
+      const parts = line.split("\t");
+      const t = (parts[0]||"").trim();
+      const m = (parts[1]||"").trim();
+      const p = (parts[2]||"").trim();
+      const c = (parts[3]||"").trim();
+      if(!t) continue;
+      items.push({t,m,p,c});
+    }
+    return items;
+  }
+  function mergeWords(items){
+    const map = new Map(state.words.map(w=>[w.t.toLowerCase(), w]));
+    let added=0, updated=0;
+    for(const it of items){
+      const k = it.t.toLowerCase();
+      const ex = map.get(k);
+      if(!ex){
+        state.words.push({id: uid(), t: it.t, m: it.m, p: it.p, c: it.c});
+        added++;
+      } else {
+        if(it.m) ex.m = it.m;
+        if(it.p) ex.p = it.p;
+        if(it.c) ex.c = it.c;
+        updated++;
+      }
+    }
+    save();
+    return {added, updated};
+  }
+
+  $("#btnImportText").addEventListener("click", ()=>{
+    const items = parseImportText(importArea.value);
+    if(items.length === 0) return showToast("没有可导入内容");
+    const r = mergeWords(items);
+    queue = [];
+    showToast(`导入完成：新增${r.added}，更新${r.updated}`);
+    nextCard();
+  });
+
+  // Export / Import JSON
+  $("#btnExport").addEventListener("click", ()=>{
+    const blob = new Blob([JSON.stringify(state, null, 2)], {type:"application/json"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "oet_vocab_backup.json";
+    a.click();
+    URL.revokeObjectURL(a.href);
+    showToast("已导出备份");
+  });
+
+  $("#btnImport").addEventListener("click", ()=>{
+    const inp = document.createElement("input");
+    inp.type = "file";
+    inp.accept = "application/json";
+    inp.onchange = async ()=>{
+      const f = inp.files?.[0];
+      if(!f) return;
+      const txt = await f.text();
+      try{
+        const data = JSON.parse(txt);
+        if(!Array.isArray(data.words)) throw new Error("bad");
+        state = data;
+        state.progress ??= {};
+        state.hard ??= {};
+        state.wrongDict ??= {};
+        state.settings ??= structuredClone(defaultState.settings);
+        state.stats ??= {day: today(), doneStudy:0, doneDict:0};
+        if(state.stats.day !== today()){
+          state.stats.day = today();
+          state.stats.doneStudy = 0;
+          state.stats.doneDict = 0;
+        }
+        save();
+        queue = [];
+        showToast("导入成功");
+        nextCard();
+      }catch(e){
+        showToast("导入失败：文件格式不对");
+      }
+    };
+    inp.click();
+  });
+
+  $("#btnReset").addEventListener("click", ()=>{
+    const ok = confirm("确定清空所有数据吗？建议先导出备份。");
+    if(!ok) return;
+    localStorage.removeItem(LS);
+    state = structuredClone(defaultState);
+    save();
+    queue = [];
+    showToast("已清空");
+    nextCard();
+  });
+
+  // Keyboard shortcuts
+  window.addEventListener("keydown", (e)=>{
+    const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+    const inInput = (tag === "input" || tag === "textarea");
+    if(e.code === "Space" && !inInput){
+      e.preventDefault();
+      flip();
+    }
+    if(!inInput){
+      if(e.key === "1") answerStudy(false);
+      if(e.key === "2") answerStudy(true);
+    }
+    // Dictation: D to submit even when focus is in input
+    if(e.key.toLowerCase() === "d"){
+      if(state.settings.tab === "dict"){
+        e.preventDefault();
+        submitDict();
+      }
+    }
+  });
+
+  // ======= Init =======
+  // set tab + mode
+  reviewModeSel.value = state.settings.reviewMode;
+  setTabUI();
+  queue = [];
+  nextCard();
+
+})();
+</script>
+</body>
+</html>
